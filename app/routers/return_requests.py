@@ -1,3 +1,4 @@
+import uuid  
 from datetime import UTC, datetime
 from uuid import UUID
 
@@ -35,7 +36,8 @@ def create_request(
     payload: ReturnRequestCreate,
     session: Session = Depends(get_session),
 ):
-    number = f"RET-{int(datetime.now().timestamp())}"
+    number = f"RET-{int(datetime.now().timestamp())}-{str(uuid.uuid4())[:4]}"
+    
     entity = ReturnRequest(**payload.model_dump(), number=number, status="created")
     session.add(entity)
     session.flush()
