@@ -40,13 +40,14 @@ def test_perform_action_approve(client):
 def test_forbidden_action(client):
     r = client.post("/api/v1/return-requests", json=payload)
     rid = r.json()["id"]
+    # Переводим заявку в статус on_review
     client.post(
         f"/api/v1/return-requests/{rid}/actions/submit",
         headers={"X-Role": "customer", "X-Actor": "Ivan"},
     )
     r2 = client.post(
-        f"/api/v1/return-requests/{rid}/actions/submit",
-        headers={"X-Role": "operator", "X-Actor": "Petr"},
+        f"/api/v1/return-requests/{rid}/actions/approve",
+        headers={"X-Role": "customer", "X-Actor": "Ivan"},
     )
     assert r2.status_code == 403
     assert r2.json()["error"] == "FORBIDDEN"
