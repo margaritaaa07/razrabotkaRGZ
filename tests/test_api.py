@@ -9,7 +9,7 @@ payload = {
 
 def test_health(client):
     r = client.get("/health")
-    assert r.status_code == 200
+    assert r.status_code == 200 
     assert r.json() == {"status": "ok", "db": "ok"}
 
 
@@ -40,7 +40,6 @@ def test_perform_action_approve(client):
 def test_forbidden_action(client):
     r = client.post("/api/v1/return-requests", json=payload)
     rid = r.json()["id"]
-    # Переводим заявку в статус on_review
     client.post(
         f"/api/v1/return-requests/{rid}/actions/submit",
         headers={"X-Role": "customer", "X-Actor": "Ivan"},
